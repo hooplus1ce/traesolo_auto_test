@@ -55,6 +55,10 @@ class AppSettings(BaseSettings):
 
     # --- Logging ----------------------------------------------------------
     log_level: LogLevel = Field(default="INFO")
+    log_dir: Path = Field(
+        default=Path("./logs"),
+        description="Directory for rotating log files (utf-8, zip-rotated).",
+    )
 
 
 @lru_cache(maxsize=1)

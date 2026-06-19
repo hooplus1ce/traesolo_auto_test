@@ -63,7 +63,8 @@ uv run pre-commit install
 | `HL_BASE_URL` | SCM 系统根地址 |
 | `HL_USERNAME` / `HL_PASSWORD` | 登录账号 / 密码 |
 | `HL_CHROMIUM_INI` | DrissionPage 的 ChromiumOptions ini 路径 |
-| `HL_LOG_LEVEL` | 日志级别（默认 `INFO`） |
+| `HL_LOG_LEVEL` | 日志级别（默认 `INFO`，可选 `TRACE`/`DEBUG`/`INFO`/`SUCCESS`/`WARNING`/`ERROR`/`CRITICAL`） |
+| `HL_LOG_DIR` | 滚动日志文件目录（默认 `./logs`，自动创建） |
 
 ## 关键设计
 
@@ -76,6 +77,10 @@ uv run pre-commit install
 4. **类型化异常**：`VTableBindError` / `VTableEditError` / `LoginError` /
    `BrowserError` 分别对应不同失败模式，pytest 可精确断言。
 5. **配置外置**：账号、URL、ini 路径全部走 `.env`，源码零硬编码。
+6. **统一日志**：`auto_vtable.logging.configure_logging()` 单入口管三个
+   sink——彩色终端（紧凑单行 + 级别图标 + 模块路径缩短）、滚动全量文件
+   （10MB/7d/zip）、ERROR 专用文件；自动过滤 `httpx` / `DrissionPage`
+   等第三方 INFO 噪音；`diagnose=False` 防止账号密码泄漏到日志栈。
 
 ## 后续路线图
 
