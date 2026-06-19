@@ -1,0 +1,47 @@
+# Normalise line endings across the repo.
+# https://git-scm.com/docs/gitattributes
+
+# Default: let Git decide if a file is text and store with LF in the repo.
+* text=auto eol=lf
+
+# Force LF for source / config files (cross-platform tooling expects it).
+*.py        text eol=lf
+*.pyi       text eol=lf
+*.js        text eol=lf
+*.json      text eol=lf
+*.toml      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.md        text eol=lf
+*.ini       text eol=lf
+*.cfg       text eol=lf
+*.sh        text eol=lf
+.gitignore  text eol=lf
+.gitattributes text eol=lf
+.env        text eol=lf
+.env.*      text eol=lf
+
+# Windows-only scripts must keep CRLF or PowerShell/cmd may misbehave.
+*.ps1       text eol=crlf
+*.psm1      text eol=crlf
+*.psd1      text eol=crlf
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# Binary assets — never diff, never normalise.
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.webp      binary
+*.ico       binary
+*.pdf       binary
+*.xlsx      binary
+*.xls       binary
+*.zip       binary
+*.gz        binary
+*.7z        binary
+*.onnx      binary
+
+# Lockfile: keep verbatim; Git's diff is fine, just avoid eol churn.
+uv.lock     text eol=lf -diff
