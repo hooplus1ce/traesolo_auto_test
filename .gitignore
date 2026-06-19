@@ -1,0 +1,50 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# ---- uv ----
+# Keep uv.lock committed for reproducible CI; ignore the cache dir only.
+.uv-cache/
+
+# ---- Tooling ----
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ---- Editor ----
+.vscode/
+.idea/
+*.swp
+
+# ---- Secrets / local config ----
+.env
+.env.local
+.env.*.local
+
+# ---- Runtime artifacts ----
+artifacts/
+logs/
+*.log
+screenshots/
+
+# ---- OS ----
+Thumbs.db
+.DS_Store
+
+# ---- Project legacy ----
+# `legacy/` is a local-only parking lot for historical scripts and exploration
+# dumps. Excluded from lint/type/test pipelines AND from version control —
+# kept on disk for reference only. Do not import from here.
+legacy/

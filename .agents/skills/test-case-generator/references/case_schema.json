@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TestCase",
+  "description": "测试用例 18 字段结构化定义。test_cases 列表的每一行必须按 column_order 顺序排列。",
+  "type": "object",
+  "column_order": [
+    "case_id",
+    "verification_point",
+    "module_l1",
+    "module_l2",
+    "test_type",
+    "function",
+    "case_title",
+    "preconditions",
+    "test_steps",
+    "test_data",
+    "expected_result",
+    "priority",
+    "test_result",
+    "executor",
+    "execution_date",
+    "author",
+    "writing_date",
+    "remarks"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "label": "用例编号",
+      "pattern": "^[A-Z]+_[A-Z]+_\\d{3}$",
+      "description": "格式 {ENTERPRISE_PREFIX}_{模块拼音首字母}_{3位数字}，如 NB_RKSHR_001。全局唯一",
+      "required": true
+    },
+    "verification_point": {
+      "type": "string",
+      "label": "验证点",
+      "description": "明确的可验证内容，禁止「验证系统功能正常」等抽象描述",
+      "required": true
+    },
+    "module_l1": {
+      "type": "string",
+      "label": "一级模块",
+      "example": "仓储管理 / 采购管理 / 生产管理",
+      "required": true
+    },
+    "module_l2": {
+      "type": "string",
+      "label": "二级模块",
+      "example": "入库收货 / 物料申请单",
+      "required": true
+    },
+    "test_type": {
+      "type": "string",
+      "label": "测试类型",
+      "enum": ["功能测试", "边界值测试", "兼容性测试", "压力测试", "权限测试", "安全测试"],
+      "required": true
+    },
+    "function": {
+      "type": "string",
+      "label": "功能",
+      "enum": ["新增", "查询", "修改", "审批", "转单", "汇总", "取消", "退回", "重置", "收起", "删除", "导出", "导入"],
+      "required": true
+    },
+    "case_title": {
+      "type": "string",
+      "label": "用例标题",
+      "description": "动宾结构，简明概括测试核心点",
+      "example": "收货数量超限时系统拦截并提示错误",
+      "required": true
+    },
+    "preconditions": {
+      "type": "string",
+      "label": "前置条件",
+      "format": "numbered-list-with-newline",
+      "description": "用 \\n 分隔的编号列表",
+      "required": true
+    },
+    "test_steps": {
+      "type": "string",
+      "label": "测试步骤",
+      "format": "numbered-list-with-newline",
+      "description": "从 1 开始连续递增，每步是用户或系统的具体动作",
+      "required": true
+    },
+    "test_data": {
+      "type": "string",
+      "label": "测试数据",
+      "format": "key-value-pairs-with-newline",
+      "description": "字段名:值 键值对，用 \\n 分隔，数值必须具体化",
+      "example": "物料编码:MT001\\n收货数量:100",
+      "required": true
+    },
+    "expected_result": {
+      "type": "string",
+      "label": "预期结果",
+      "format": "numbered-list-with-newline",
+      "description": "可观测/可断言，含界面提示、状态变化、数据变化",
+      "required": true
+    },
+    "priority": {
+      "type": "string",
+      "label": "优先级",
+      "enum": ["P0", "P1", "P2", "P3"],
+      "description": "P0=阻塞流程；P1=核心功能；P2=一般功能；P3=低优先级",
+      "required": true
+    },
+    "test_result": {
+      "type": "string",
+      "label": "测试结果",
+      "default": "",
+      "description": "执行时填写：通过/失败/阻塞",
+      "required": false
+    },
+    "executor": {
+      "type": "string",
+      "label": "执行人",
+      "default": "",
+      "required": false
+    },
+    "execution_date": {
+      "type": "string",
+      "label": "执行时间",
+      "format": "date",
+      "default": "",
+      "required": false
+    },
+    "author": {
+      "type": "string",
+      "label": "编写人",
+      "description": "取 DEFAULT_AUTHOR 变量值",
+      "required": true
+    },
+    "writing_date": {
+      "type": "string",
+      "label": "编写时间",
+      "format": "date",
+      "description": "当前日期 YYYY-MM-DD",
+      "required": true
+    },
+    "remarks": {
+      "type": "string",
+      "label": "备注",
+      "default": "",
+      "description": "骨架用例的待确认项标注 [待确认: <缺失项>]",
+      "required": false
+    }
+  },
+  "coverage_requirements": {
+    "description": "每批用例必须同时覆盖以下 4 类场景，否则不允许进入 Phase 4",
+    "categories": [
+      {
+        "name": "正常流程 (Happy Path)",
+        "description": "完整走通主要业务链路"
+      },
+      {
+        "name": "异常流程",
+        "description": "错误输入、边界值、必填项为空、权限不足、数据不存在"
+      },
+      {
+        "name": "业务规则验证",
+        "description": "如库存不足不能发货、金额不一致不能审核、已关闭单据不可修改"
+      },
+      {
+        "name": "数据状态流转",
+        "description": "单据状态从草稿→已提交→已审核→已完成各节点的校验"
+      }
+    ]
+  },
+  "batch_size_recommendation": {
+    "min": 5,
+    "max": 30,
+    "note": "单次生成 5~30 条/模块为宜。超过 30 条主动建议按子功能分批"
+  }
+}

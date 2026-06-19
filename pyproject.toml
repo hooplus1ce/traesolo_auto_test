@@ -1,0 +1,113 @@
+[project]
+name = "auto-vtable"
+version = "0.1.0"
+description = "Hoolinks UI/API automation testing platform built on DrissionPage + httpx."
+readme = "README.md"
+requires-python = ">=3.14"
+authors = [{ name = "Hoolinks QA" }]
+dependencies = [
+    # Runtime
+    "ddddocr-unofficial>=1.6.0",
+    "drissionpage==4.2.0b17",
+    "httpx>=0.28.1",
+    "loguru>=0.7.3",
+    "rich>=15.0.0",
+    # Config / typing contracts
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    # Kept for future migration; not used yet.
+    "playwright>=1.60.0",
+]
+
+[project.optional-dependencies]
+# Install with: `uv sync --extra dev`
+dev = [
+    "pytest>=8.3.0",
+    "pytest-html>=4.1.0",
+    "pytest-xdist>=3.6.0",
+    "ruff>=0.7.0",
+    "ty>=0.0.1a5",
+    "pre-commit>=4.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/auto_vtable"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/auto_vtable/core/js" = "auto_vtable/core/js"
+
+# ---------------------------------------------------------------------------
+# uv
+# ---------------------------------------------------------------------------
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+# ---------------------------------------------------------------------------
+# pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+markers = [
+    "ui: UI automation tests (DrissionPage, slow, requires browser)",
+    "api: HTTP API tests (fast, no browser)",
+    "e2e: end-to-end full-flow tests",
+]
+
+# ---------------------------------------------------------------------------
+# ruff (lint + format, replaces black/isort/flake8)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["src", "tests"]
+# Only lint the new src layout, tests, and runnable examples.
+# Legacy scripts under `legacy/` are kept for reference and excluded.
+include = ["src/**/*.py", "tests/**/*.py", "examples/**/*.py"]
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # flake8-bugbear
+    "UP",       # pyupgrade
+    "SIM",      # flake8-simplify
+    "RUF",      # ruff-specific
+    "TID",      # tidy-imports
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]  # allow `assert False` style helpers in tests
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# ---------------------------------------------------------------------------
+# ty (Astral's type checker, replaces mypy/pyright)
+# ---------------------------------------------------------------------------
+[tool.ty.src]
+include = ["src", "tests"]
+exclude = ["legacy"]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.rules]
+# Start permissive; tighten later as the codebase stabilises.
+unresolved-import = "warn"
