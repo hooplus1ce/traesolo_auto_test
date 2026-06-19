@@ -16,6 +16,12 @@
 - [09 - 异常体系](./09-exceptions.md)
 - [10 - 开发规范与路线图](./10-conventions-and-roadmap.md)
 
+### 附录
+
+- [A1 - JS 模板速查](./A1-js-reference.md)
+- [A2 - 术语表](./A2-glossary.md)
+- [A3 - 故障排查手册](./A3-troubleshooting.md)
+
 ## 一句话定位
 
 把"登录 → 进菜单 → 过滤 → 操作 VTable 单元格"这条业务链路的所有副作用拆开，
@@ -44,4 +50,3 @@
 - **调试 VTable 异常 / 自定义渲染单元格**：读 [04 - 核心模块：FastVTableHelper](./04-core-vtable-helper.md)
   与 [09 - 异常体系](./09-exceptions.md)。
 - **接管 CI / 发布流程**：读 [08 - 测试与 CI 约定](./08-testing.md)。
-
