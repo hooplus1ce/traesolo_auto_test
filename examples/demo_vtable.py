@@ -56,7 +56,7 @@ def main() -> None:
         ok = helper.edit_cell(2, 1, "123123123123123123123", commit=True)
         logger.info("Edit (2,1): {}", "ok" if ok else "failed")
 
-    helper.drag_cells(1, 1, 16, 3)
+    helper.drag_cells(1, 1, 10, 3)
     tab.set.window.max()
 
 

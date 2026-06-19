@@ -14,7 +14,6 @@ Sinks installed (unless disabled via kwargs):
 from __future__ import annotations
 
 import logging
-import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -23,7 +22,19 @@ from loguru import logger
 from auto_vtable.config import AppSettings, settings
 
 if TYPE_CHECKING:
+    from loguru import Message as _LoguruMessage
     from loguru import Record as _LogRecord
+
+# ---------------------------------------------------------------------------
+# Rich console for colored terminal output
+# ---------------------------------------------------------------------------
+# rich handles Windows ANSI/VT processing internally, with automatic
+# fallback to the legacy Win32 Console API when VT is unavailable.
+from rich.console import Console
+from rich.text import Text
+from rich.traceback import Traceback
+
+_console: Console | None = None
 
 # ---------------------------------------------------------------------------
 # Format strings
@@ -61,13 +72,24 @@ _NOISY_MODULES = (
 # Level icons
 # ---------------------------------------------------------------------------
 _LEVEL_ICONS: dict[str, str] = {
-    "TRACE": "·",
+    "TRACE": "🔍",
     "DEBUG": "🐛",
-    "INFO": "i",
-    "SUCCESS": "✓",
-    "WARNING": "⚠",
-    "ERROR": "✗",
-    "CRITICAL": "☎",
+    "INFO": "💡",
+    "SUCCESS": "✅",
+    "WARNING": "⚠️",
+    "ERROR": "❌",
+    "CRITICAL": "🚨",
+}
+
+# Rich text styles per level — used by the console sink.
+_LEVEL_STYLES: dict[str, str] = {
+    "TRACE": "dim",
+    "DEBUG": "blue",
+    "INFO": "green",
+    "SUCCESS": "bold green",
+    "WARNING": "yellow",
+    "ERROR": "red",
+    "CRITICAL": "bold red",
 }
 
 
@@ -138,6 +160,65 @@ def _install_stdlib_intercept() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Rich console sink
+# ---------------------------------------------------------------------------
+def _get_console() -> Console:
+    """Lazily create a :class:`rich.Console` bound to stderr.
+
+    ``force_terminal=True`` ensures color codes are emitted even when
+    the stream is piped (e.g. inside ``uv run`` or VS Code tasks).
+    """
+    global _console
+    if _console is None:
+        _console = Console(stderr=True, force_terminal=True)
+    return _console
+
+
+def _rich_sink(message: _LoguruMessage) -> None:
+    """Loguru sink that renders colored output via :class:`rich.Console`.
+
+    Replaces loguru's built-in ``colorize=True`` ANSI path with rich's
+    terminal engine, which has superior Windows support (automatic VT
+    detection, Win32 Console API fallback, truecolor support).
+    """
+    record = message.record
+    level_name = record["level"].name
+    style = _LEVEL_STYLES.get(level_name, "")
+
+    time_str = record["time"].strftime("%H:%M:%S.%f")[:-3]
+    icon = record["extra"].get("icon", "·")
+    mod = record["extra"].get("mod", "")
+    line_no = record["line"]
+    msg_text = record["message"]
+
+    text = Text()
+    text.append(time_str, style="green")
+    text.append(" ")
+    text.append(f"{icon:>2}", style=style)
+    text.append(" ")
+    text.append(f"{level_name:<7}", style=style)
+    text.append(" ")
+    text.append(f"{mod}:{line_no:>3}", style="cyan")
+    text.append(" ")
+    text.append(msg_text, style=style)
+
+    console = _get_console()
+    console.print(text)
+
+    if record["exception"]:
+        exc_type, exc_value, exc_tb = record["exception"]
+        console.print(
+            Traceback.from_exception(
+                exc_type or type(exc_value) if exc_value else BaseException,
+                exc_value or BaseException(),
+                exc_tb,
+                show_locals=False,
+                word_wrap=True,
+            )
+        )
+
+
+# ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
 def configure_logging(
@@ -183,11 +264,10 @@ def configure_logging(
 
     if console:
         logger.add(
-            sys.stderr,
-            format=_CONSOLE_FORMAT,
+            _rich_sink,
+            format="{message}",  # all formatting is done in the sink
             level=effective_level,
-            colorize=True,
-            backtrace=True,
+            backtrace=False,
             diagnose=False,  # never print secrets in terminal tracebacks
             filter=_not_noisy,
             enqueue=False,  # direct stderr; tests want synchronous output
