@@ -48,10 +48,18 @@ dev = [
     { name = "ty" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "pytest-html" },
+    { name = "pytest-rerunfailures" },
+    { name = "pytest-xdist" },
+    { name = "tenacity" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "ddddocr-unofficial", specifier = ">=1.6.0" },
-    { name = "drissionpage", specifier = "==4.2.0b17" },
+    { name = "drissionpage", specifier = ">=4.2.0b20,<4.3.0" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "loguru", specifier = ">=0.7.3" },
     { name = "playwright", specifier = ">=1.60.0" },
@@ -66,6 +74,14 @@ requires-dist = [
     { name = "ty", marker = "extra == 'dev'", specifier = ">=0.0.1a5" },
 ]
 provides-extras = ["dev"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest-html", specifier = ">=4.2.0" },
+    { name = "pytest-rerunfailures", specifier = ">=16.3" },
+    { name = "pytest-xdist", specifier = ">=3.8.0" },
+    { name = "tenacity", specifier = ">=9.1.4" },
+]
 
 [[package]]
 name = "certifi"
@@ -194,22 +210,23 @@ wheels = [
 
 [[package]]
 name = "drissionpage"
-version = "4.2.0b17"
+version = "4.2.0b20"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
 dependencies = [
     { name = "click" },
     { name = "cssselect" },
     { name = "drissionget" },
     { name = "drissionrecord" },
+    { name = "ftfy" },
     { name = "lxml" },
     { name = "psutil" },
     { name = "requests" },
     { name = "tldextract" },
     { name = "websocket-client" },
 ]
-sdist = { url = "https://mirrors.aliyun.com/pypi/packages/0a/88/ec71b678120a938189293ef5dc1dea3b1e3f3e33e479997d0500abfd1581/drissionpage-4.2.0b17.tar.gz", hash = "sha256:3678f26c4f29517a1de3fef11c5ff68a66200162b324f52b534b9a47b72ff635" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/ed/d2/c0b0fc67190c13746c30d1b3284b7de7de338f00c599cc2cfb81e003f18f/drissionpage-4.2.0b20.tar.gz", hash = "sha256:f239f035d956f38c8e0ef2b7b9eba53ffb538c2e4b80d1493f82c8d0e490e52e" }
 wheels = [
-    { url = "https://mirrors.aliyun.com/pypi/packages/8a/ed/c451ac039ee5181ae53bb48e3807aa2873f58a6a6295da27f73f7caee6e8/drissionpage-4.2.0b17-py3-none-any.whl", hash = "sha256:9f54a6daa71aceb579654caa7befdacde9f6d32cfa89786d54ce0ddf4426a094" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/f5/f0/bda14a07232b813679ce7cfebb7a139055c3a549a889ae322c6733e64724/drissionpage-4.2.0b20-py3-none-any.whl", hash = "sha256:851b4425362bd63b3a27ee6c853d6950d6bfcbcb901ac840be84db6175890771" },
 ]
 
 [[package]]
@@ -257,6 +274,18 @@ version = "25.12.19"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl", hash = "sha256:7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4" },
+]
+
+[[package]]
+name = "ftfy"
+version = "6.3.1"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "wcwidth" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/a5/d3/8650919bc3c7c6e90ee3fa7fd618bf373cbbe55dff043bd67353dbb20cd8/ftfy-6.3.1.tar.gz", hash = "sha256:9b3c3d90f84fb267fe64d375a07b7f8912d817cf86009ae134aa03e1819506ec" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/ab/6e/81d47999aebc1b155f81eca4477a616a70f238a2549848c38983f3c22a82/ftfy-6.3.1-py3-none-any.whl", hash = "sha256:7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083" },
 ]
 
 [[package]]
@@ -844,6 +873,19 @@ wheels = [
 ]
 
 [[package]]
+name = "pytest-rerunfailures"
+version = "16.3"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "packaging" },
+    { name = "pytest" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/4d/f0/74f8e685be7ecd1572c1256132f18fce3a665d7e07649a3f23b7eb2d3bec/pytest_rerunfailures-16.3.tar.gz", hash = "sha256:37c9b1231c8083e9f4e724f50f7a21241822f9516c15c700ebbf218d6452355c" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/f8/98/58a71d68d3126d7f6a6ed1944c37ec207a4ff3dc66cad3bed7b59d38df61/pytest_rerunfailures-16.3-py3-none-any.whl", hash = "sha256:6bdfb8ffb46c46072e6c16bdedee38b6c13eac620d9415ed5b63152cbf283170" },
+]
+
+[[package]]
 name = "pytest-xdist"
 version = "3.8.0"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
@@ -970,6 +1012,15 @@ wheels = [
 ]
 
 [[package]]
+name = "tenacity"
+version = "9.1.4"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/47/c6/ee486fd809e357697ee8a44d3d69222b344920433d3b6666ccd9b374630c/tenacity-9.1.4.tar.gz", hash = "sha256:adb31d4c263f2bd041081ab33b498309a57c77f9acf2db65aadf0898179cf93a" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/d7/c1/eb8f9debc45d3b7918a32ab756658a0904732f75e555402972246b0b8e71/tenacity-9.1.4-py3-none-any.whl", hash = "sha256:6095a360c919085f28c6527de529e76a06ad89b23659fa881ae0649b867a9d55" },
+]
+
+[[package]]
 name = "tldextract"
 version = "5.3.1"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
@@ -1052,6 +1103,15 @@ dependencies = [
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/f1/a5/81f987504738e6defeed61ec1c47e2aefab3c35d8eeb87e1b3f38cf28254/virtualenv-21.5.1.tar.gz", hash = "sha256:dca3bf98275a59c652b69d68e73433e597d977c2da9198882479d1a7188009c8" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/2c/02/3623e6169bed617ed1e2d372f7c69f92ec28d54c4dfc997055c8578ec148/virtualenv-21.5.1-py3-none-any.whl", hash = "sha256:55aa670b67bbfb991b03fda39bd3276d92c419d702376e98c5df1c9989a26783" },
+]
+
+[[package]]
+name = "wcwidth"
+version = "0.8.1"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/49/b4/51fe890511f0f242d07cb1ebe6a5b6db417262b9d2568b460347c57d95cc/wcwidth-0.8.1.tar.gz", hash = "sha256:faf5b4a5366a72dc49cad48cdf21f52bdf63bdda995178e483ba247ff79089b9" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/bd/6e/95b0e537de1f4d4301f76f944642c6da50d1511cc7b3d64dc418a66c7509/wcwidth-0.8.1-py3-none-any.whl", hash = "sha256:f453740b1e4a4f3291faa37944c555d71056c4da08d59809b307ef4feba695c8" },
 ]
 
 [[package]]

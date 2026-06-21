@@ -1,0 +1,8 @@
+# Project-scoped Codex config overlay.
+# Loaded because this project is trusted (see ~/.codex/config.toml [projects.*]).
+# model_catalog_json is a startup-only override that replaces the built-in model
+# catalog, so the third-party glm-5.2 model appears in the model picker.
+model_catalog_json = 'D:\Hoolinks\AutoTesting\TRAESOLO_PROJECT\auto_vtable\config\codex-model-catalog.json'
+approval_policy = "on-failure"
+
+sandbox_mode = "danger-full-access"
