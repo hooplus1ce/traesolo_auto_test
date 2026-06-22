@@ -43,8 +43,3 @@ screenshots/
 Thumbs.db
 .DS_Store
 
-# ---- Project legacy ----
-# `legacy/` is a local-only parking lot for historical scripts and exploration
-# dumps. Excluded from lint/type/test pipelines AND from version control —
-# kept on disk for reference only. Do not import from here.
-legacy/

@@ -1,0 +1,52 @@
+{
+  "master_data": [
+    { "label": "模具编码", "type": "textbox", "value": "MJ20260610001" },
+    { "label": "模具名称", "type": "textbox", "value": "手机外壳双色注塑模" },
+    { "label": "模具类型", "type": "select", "value": "注塑模具" },
+    { "label": "模具状态", "type": "select", "value": "启用" },
+    { "label": "是否报废", "type": "select", "value": "否" },
+    { "label": "报废时间", "type": "date", "value": "2026/12/10", "element_type": "1" },
+    { "label": "模具所属部门", "type": "select", "value": "压铸车间" },
+    { "label": "模具所属仓库", "type": "select", "value": "塑料仓" },
+    { "label": "模具绑定库位", "type": "select", "value": "PI066" },
+    { "label": "采购日期", "type": "date", "value": "2026/06/10", "element_type": "1" },
+    { "label": "模具供应商", "type": "select", "value": "诺贝科技（中山）有限公司" },
+    { "label": "模口数", "type": "textbox", "value": "4" },
+    { "label": "单一重量", "type": "textbox", "value": "120" },
+    { "label": "水口重量", "type": "textbox", "value": "15" },
+    { "label": "模具寿命", "type": "textbox", "value": "500000" },
+    { "label": "保养周期", "type": "textbox", "value": "5000" },
+    { "label": "塑料名称", "type": "textbox", "value": "ABS" },
+    { "label": "塑料型号", "type": "textbox", "value": "PA-757" },
+    { "label": "环保模具", "type": "select", "value": "是" },
+    {
+      "label": "备注",
+      "type": "textbox",
+      "value": "此模具用于生产2026款手机外壳，首批测试运行状况良好。"
+    }
+  ],
+
+  "detail_tables": [
+    {
+      "tab_name": "标准参数",
+      "rows": [
+        {
+          "row_index": 1,
+          "fields": {
+            "外观": "五彩斑斓的黑",
+            "宽度": "150",
+            "长度": "300",
+            "项目三": "测试参数3",
+            "项目四": "测试参数4",
+            "项目五": "测试参数5",
+            "项目六": "测试参数6",
+            "备注": "标准参数测试",
+            "设备编码": { "value": "SBBH001", "type": "select" },
+            "状态": { "value": "不合格", "type": "select" }
+          },
+          "attachment_path": "./1223.png"
+        }
+      ]
+    }
+  ]
+}

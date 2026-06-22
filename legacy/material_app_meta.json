@@ -1,0 +1,646 @@
+{
+  "buttons": [
+    "批量编辑",
+    "添加物料申请单",
+    "生成采购订单",
+    "生成托外订单",
+    "流程设置",
+    "审 批",
+    "退 回",
+    "取 消",
+    "重置",
+    "收起▲",
+    "按值筛选",
+    "按条件筛选",
+    "取消",
+    "确认"
+  ],
+  "filters": [
+    {
+      "field": "关联单号",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "需求单号",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "申请单号",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "商品名称",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "托工类型",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "中类名称",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "商品识别码",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "商品型号",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "单位",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "需求数量",
+      "op": "等于",
+      "placeholder": ""
+    },
+    {
+      "field": "已采购数量",
+      "op": "等于",
+      "placeholder": ""
+    },
+    {
+      "field": "商品采购方式",
+      "op": "等于",
+      "placeholder": ""
+    },
+    {
+      "field": "需交付日期",
+      "op": "介于",
+      "placeholder": "开始日期"
+    },
+    {
+      "field": "创建时间",
+      "op": "介于",
+      "placeholder": "开始日期"
+    },
+    {
+      "field": "审批状态",
+      "op": "等于",
+      "placeholder": ""
+    },
+    {
+      "field": "审批人",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "预设仓库",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "供应商名称",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "供应商编码",
+      "op": "包含",
+      "placeholder": ""
+    },
+    {
+      "field": "当前核价",
+      "op": "等于",
+      "placeholder": ""
+    }
+  ],
+  "columns": [
+    {
+      "title": "",
+      "field": "_vtable_checkbox",
+      "editor": null,
+      "cellType": "checkbox",
+      "width": 40
+    },
+    {
+      "title": "行号",
+      "field": "index",
+      "editor": null,
+      "cellType": null,
+      "width": 100
+    },
+    {
+      "title": "供应商名称",
+      "field": "_supplierUid",
+      "editor": "string",
+      "cellType": null,
+      "width": 300
+    },
+    {
+      "title": "需求数量",
+      "field": "qty",
+      "editor": "string",
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "需交付日期",
+      "field": "deliveryDate",
+      "editor": "string",
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "当前核价",
+      "field": "currentPricing",
+      "editor": null,
+      "cellType": null,
+      "width": 100
+    },
+    {
+      "title": "备注",
+      "field": "remark",
+      "editor": "string",
+      "cellType": null,
+      "width": 160
+    },
+    {
+      "title": "价格信息",
+      "field": "priceInfoText",
+      "editor": null,
+      "cellType": null,
+      "width": 180
+    },
+    {
+      "title": "关联单号",
+      "field": "saleSheetNo",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "需求单号",
+      "field": "demandOrderNo",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "申请单号",
+      "field": "applicationSheetNo",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "商品名称",
+      "field": "goodsName",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "托工类型",
+      "field": "contractWorkType",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "中类名称",
+      "field": "middleClassCode",
+      "editor": null,
+      "cellType": null,
+      "width": 100
+    },
+    {
+      "title": "商品识别码",
+      "field": "goodsCode",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "商品型号",
+      "field": "goodsModel",
+      "editor": null,
+      "cellType": null,
+      "width": 100
+    },
+    {
+      "title": "预设仓库",
+      "field": "warehouseName",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "单位",
+      "field": "unit",
+      "editor": null,
+      "cellType": null,
+      "width": 80
+    },
+    {
+      "title": "已采购数量",
+      "field": "alreadyPurchaseQty",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "商品采购方式",
+      "field": "purchaseWayText",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "创建时间",
+      "field": "createDate",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "审批状态",
+      "field": "approvalStatusText",
+      "editor": null,
+      "cellType": null,
+      "width": 100
+    },
+    {
+      "title": "审批人",
+      "field": "approvalUser",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    },
+    {
+      "title": "附件",
+      "field": "fileList",
+      "editor": null,
+      "cellType": null,
+      "width": 120
+    }
+  ],
+  "sample": {
+    "total": 114,
+    "first": {
+      "lastPurchasePrice": 0,
+      "lastPurchasePriceSupplier": "企业名称12",
+      "lastPurchasePriceSupplierCode": "供应商编码1供应商编码1供应商编码123",
+      "lastPurchasePriceSupplierUid": "C1775108665580",
+      "lowestHistoricalPrice": 0,
+      "lowestHistoricalPriceSupplier": "企业名称12",
+      "lowestHistoricalPriceSupplierCode": "供应商编码1供应商编码1供应商编码123",
+      "lowestHistoricalPriceSupplierUid": "C1775108665580",
+      "pricingInfoVos": [],
+      "purchaseInfoVos": [],
+      "supplierDataList": [
+        {
+          "price": 30,
+          "supplierName": "HJL",
+          "supplierCode": "PRO20260226096912",
+          "supplierUid": "C1772072563889"
+        }
+      ],
+      "warehouseId": 5,
+      "applicationSheetNo": "PR202606180010",
+      "companyUid": "C1623929807963",
+      "createDate": 1781761579000,
+      "createUserName": "xyh",
+      "createUserUid": "U1776133279034",
+      "deliveryDate": 1781020800000,
+      "goodsCode": "ZJ0301001",
+      "goodsId": 30,
+      "goodsModel": "子件0301001型号1",
+      "goodsName": "子件0301001",
+      "id": "386",
+      "qty": 1,
+      "saleSheetNo": "SO20260610002",
+      "supplierName": "企业名称12",
+      "supplierUid": "C1775108665580",
+      "updateDate": 1781777133000,
+      "updateUserName": "NB_Hoo",
+      "updateUserUid": "U1779454819000",
+      "purchaseWay": 2,
+      "demandOrderNo": "MRO202606100001",
+      "fileList": [],
+      "middleClassCode": "艾米丽",
+      "unit": "个",
+      "warehouseName": "半成品仓",
+      "recommendPrice": 2,
+      "recommendUnitPrice": "",
+      "currentSupplierCode": "",
+      "currentSupplier": "企业名称12",
+      "currentSupplierUid": "C1775108665580",
+      "currentPricing": "",
+      "map": {
+        "供应商编码1供应商编码1供应商编码123": 1,
+        "": 3
+      },
+      "recommendMapToSupplier": {
+        "1": {
+          "price": 0,
+          "supplierName": "企业名称12",
+          "supplierCode": "供应商编码1供应商编码1供应商编码123",
+          "supplierUid": "C1775108665580"
+        },
+        "2": {
+          "price": 0,
+          "supplierName": "企业名称12",
+          "supplierCode": "供应商编码1供应商编码1供应商编码123",
+          "supplierUid": "C1775108665580"
+        },
+        "3": {}
+      },
+      "_displaySupplierName": "企业名称12",
+      "_displaySupplierUid": "C1775108665580",
+      "_displaySupplierCode": "",
+      "_supplierUid": "C1775108665580",
+      "purchaseWayText": "外购",
+      "approvalStatusText": "",
+      "priceInfoText": "系统最低价：0\n最新采购价：0\n核价最低价：",
+      "index": 1
+    },
+    "keys": [
+      "lastPurchasePrice",
+      "lastPurchasePriceSupplier",
+      "lastPurchasePriceSupplierCode",
+      "lastPurchasePriceSupplierUid",
+      "lowestHistoricalPrice",
+      "lowestHistoricalPriceSupplier",
+      "lowestHistoricalPriceSupplierCode",
+      "lowestHistoricalPriceSupplierUid",
+      "lowestPricingPrice",
+      "lowestPricingPriceQuantity",
+      "lowestPricingPriceSupplier",
+      "lowestPricingPriceSupplierCode",
+      "lowestPricingPriceSupplierUid",
+      "pricingInfoVos",
+      "purchaseInfoVos",
+      "supplierDataList",
+      "warehouseId",
+      "applicationSheetNo",
+      "companyUid",
+      "createDate",
+      "createUserName",
+      "createUserUid",
+      "deliveryDate",
+      "goodsCode",
+      "goodsId",
+      "goodsModel",
+      "goodsName",
+      "id",
+      "qty",
+      "remark",
+      "alreadyPurchaseQty",
+      "saleId",
+      "saleSheetNo",
+      "supplierName",
+      "supplierUid",
+      "supplierCode",
+      "contacts",
+      "mobile",
+      "updateDate",
+      "updateUserName",
+      "updateUserUid",
+      "purchaseNo",
+      "purchaseQty",
+      "purchaseWay",
+      "demandOrderNo",
+      "toDemandOrderNo",
+      "fileList",
+      "firstQuantityUnit",
+      "middleClassCode",
+      "unit",
+      "providerCode",
+      "contractWorkType",
+      "approvalStatus",
+      "approvalUser",
+      "warehouseName",
+      "purchaseOrderId",
+      "recommendPrice",
+      "recommendUnitPrice",
+      "currentSupplierCode",
+      "currentSupplier",
+      "currentSupplierUid",
+      "currentPricing",
+      "map",
+      "recommendMapToSupplier",
+      "_displaySupplierName",
+      "_displaySupplierUid",
+      "_displaySupplierCode",
+      "_supplierUid",
+      "purchaseWayText",
+      "approvalStatusText",
+      "priceInfoText",
+      "index"
+    ],
+    "sample3": [
+      {
+        "lastPurchasePrice": 0,
+        "lastPurchasePriceSupplier": "企业名称12",
+        "lastPurchasePriceSupplierCode": "供应商编码1供应商编码1供应商编码123",
+        "lastPurchasePriceSupplierUid": "C1775108665580",
+        "lowestHistoricalPrice": 0,
+        "lowestHistoricalPriceSupplier": "企业名称12",
+        "lowestHistoricalPriceSupplierCode": "供应商编码1供应商编码1供应商编码123",
+        "lowestHistoricalPriceSupplierUid": "C1775108665580",
+        "pricingInfoVos": [],
+        "purchaseInfoVos": [],
+        "supplierDataList": [
+          {
+            "price": 30,
+            "supplierName": "HJL",
+            "supplierCode": "PRO20260226096912",
+            "supplierUid": "C1772072563889"
+          }
+        ],
+        "warehouseId": 5,
+        "applicationSheetNo": "PR202606180010",
+        "companyUid": "C1623929807963",
+        "createDate": 1781761579000,
+        "createUserName": "xyh",
+        "createUserUid": "U1776133279034",
+        "deliveryDate": 1781020800000,
+        "goodsCode": "ZJ0301001",
+        "goodsId": 30,
+        "goodsModel": "子件0301001型号1",
+        "goodsName": "子件0301001",
+        "id": "386",
+        "qty": 1,
+        "saleSheetNo": "SO20260610002",
+        "supplierName": "企业名称12",
+        "supplierUid": "C1775108665580",
+        "updateDate": 1781777133000,
+        "updateUserName": "NB_Hoo",
+        "updateUserUid": "U1779454819000",
+        "purchaseWay": 2,
+        "demandOrderNo": "MRO202606100001",
+        "fileList": [],
+        "middleClassCode": "艾米丽",
+        "unit": "个",
+        "warehouseName": "半成品仓",
+        "recommendPrice": 2,
+        "recommendUnitPrice": "",
+        "currentSupplierCode": "",
+        "currentSupplier": "企业名称12",
+        "currentSupplierUid": "C1775108665580",
+        "currentPricing": "",
+        "map": {
+          "供应商编码1供应商编码1供应商编码123": 1,
+          "": 3
+        },
+        "recommendMapToSupplier": {
+          "1": {
+            "price": 0,
+            "supplierName": "企业名称12",
+            "supplierCode": "供应商编码1供应商编码1供应商编码123",
+            "supplierUid": "C1775108665580"
+          },
+          "2": {
+            "price": 0,
+            "supplierName": "企业名称12",
+            "supplierCode": "供应商编码1供应商编码1供应商编码123",
+            "supplierUid": "C1775108665580"
+          },
+          "3": {}
+        },
+        "_displaySupplierName": "企业名称12",
+        "_displaySupplierUid": "C1775108665580",
+        "_displaySupplierCode": "",
+        "_supplierUid": "C1775108665580",
+        "purchaseWayText": "外购",
+        "approvalStatusText": "",
+        "priceInfoText": "系统最低价：0\n最新采购价：0\n核价最低价：",
+        "index": 1
+      },
+      {
+        "pricingInfoVos": [],
+        "purchaseInfoVos": [],
+        "supplierDataList": [
+          {
+            "price": 4,
+            "supplierName": "企业名称11",
+            "supplierCode": "供应商编码0011",
+            "supplierUid": "C1775108715256"
+          }
+        ],
+        "warehouseId": 4,
+        "applicationSheetNo": "PR202606180009",
+        "companyUid": "C1623929807963",
+        "createDate": 1781750798000,
+        "createUserName": "xyh",
+        "createUserUid": "U1776133279034",
+        "deliveryDate": 1781798400000,
+        "goodsCode": "CP0301001",
+        "goodsId": 25,
+        "goodsModel": "型号1",
+        "goodsName": "成品001",
+        "id": "385",
+        "qty": 1,
+        "saleSheetNo": "SO20260610002",
+        "supplierName": "测试企业33338",
+        "supplierUid": "C1780021072303",
+        "updateDate": 1781777133000,
+        "updateUserName": "NB_Hoo",
+        "updateUserUid": "U1779454819000",
+        "purchaseWay": 4,
+        "demandOrderNo": "MRO202606100001",
+        "fileList": [],
+        "middleClassCode": "艾米丽",
+        "unit": "个",
+        "providerCode": "",
+        "warehouseName": "成品仓",
+        "recommendPrice": 2,
+        "recommendUnitPrice": "",
+        "currentSupplierCode": "",
+        "currentSupplier": "测试企业33338",
+        "currentSupplierUid": "C1780021072303",
+        "currentPricing": "",
+        "map": {
+          "": 3
+        },
+        "recommendMapToSupplier": {
+          "1": {},
+          "2": {},
+          "3": {}
+        },
+        "_displaySupplierName": "测试企业33338",
+        "_displaySupplierUid": "C1780021072303",
+        "_displaySupplierCode": "",
+        "_supplierUid": "C1780021072303",
+        "purchaseWayText": "自制&外购",
+        "approvalStatusText": "",
+        "priceInfoText": "系统最低价：\n最新采购价：\n核价最低价：",
+        "index": 2
+      },
+      {
+        "pricingInfoVos": [],
+        "purchaseInfoVos": [],
+        "supplierDataList": [
+          {
+            "price": 4,
+            "supplierName": "企业名称11",
+            "supplierCode": "供应商编码0011",
+            "supplierUid": "C1775108715256"
+          }
+        ],
+        "warehouseId": 4,
+        "applicationSheetNo": "PR202606180008",
+        "companyUid": "C1623929807963",
+        "createDate": 1781750422000,
+        "createUserName": "xyh",
+        "createUserUid": "U1776133279034",
+        "deliveryDate": 1781798400000,
+        "goodsCode": "CP0301001",
+        "goodsId": 25,
+        "goodsModel": "型号1",
+        "goodsName": "成品001",
+        "id": "384",
+        "qty": 1,
+        "remark": "111",
+        "saleSheetNo": "SO20260610002",
+        "supplierName": "企业名称12",
+        "supplierUid": "C1775108665580",
+        "updateDate": 1781777133000,
+        "updateUserName": "NB_Hoo",
+        "updateUserUid": "U1779454819000",
+        "purchaseWay": 4,
+        "demandOrderNo": "MRO202606100001",
+        "fileList": [],
+        "middleClassCode": "艾米丽",
+        "unit": "个",
+        "providerCode": "供应商编码1供应商编码1供应商编码123",
+        "warehouseName": "成品仓",
+        "recommendPrice": 2,
+        "recommendUnitPrice": "",
+        "currentSupplierCode": "供应商编码1供应商编码1供应商编码123",
+        "currentSupplier": "企业名称12",
+        "currentSupplierUid": "C1775108665580",
+        "currentPricing": "",
+        "map": {
+          "": 3
+        },
+        "recommendMapToSupplier": {
+          "1": {},
+          "2": {},
+          "3": {}
+        },
+        "_displaySupplierName": "企业名称12",
+        "_displaySupplierUid": "C1775108665580",
+        "_displaySupplierCode": "供应商编码1供应商编码1供应商编码123",
+        "_supplierUid": "C1775108665580",
+        "purchaseWayText": "自制&外购",
+        "approvalStatusText": "",
+        "priceInfoText": "系统最低价：\n最新采购价：\n核价最低价：",
+        "index": 3
+      }
+    ]
+  }
+}
